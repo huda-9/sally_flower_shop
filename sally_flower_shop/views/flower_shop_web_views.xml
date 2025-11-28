@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="web_flower_insert" name="Flower Details" inherit_id="website_sale.product">
+        <xpath expr="//div[@id='product_details']" position="inside">
+            <h1>Flower Details</h1>
+            <span>Common Name: </span><span t-out="product.flower_id.common_name"/>
+            <br/>
+            <span>Scientific Name: </span><span t-out="product.flower_id.scientific_name"/>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Hourly watering check -->
+    <record id="watering_scheduled_action" model="ir.cron">
+        <field name="name">Check Flower Watering</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="sally_flower_shop.model_flower_shop_water"/>
+        <field name="state">code</field>
+        <field name="code">
+model.action_needs_watering()
+        </field>
+    </record>
+
+    <!-- Daily weather forecast check -->
+    <record id="weather_scheduled_action" model="ir.cron">
+        <field name="name">Check Warehouse Weather</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="stock.model_stock_warehouse"/>
+        <field name="state">code</field>
+        <field name="code">
+model.get_forecast_all_warehouses()
+        </field>
+    </record>
+</odoo>

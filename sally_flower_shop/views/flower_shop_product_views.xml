@@ -1,0 +1,29 @@
+<record id="flower_shop_product_form_view" model="ir.ui.view">
+    <field name="name">product.template.form.flower</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+    <field name="arch" type="xml">
+        <!-- Add fields at the top of the form -->
+        <xpath expr="/form" position="inside">
+            <group>
+                <field name="is_flower"/>
+                <field name="flower_id"/>
+                <field name="needs_watering" invisible="1"/>
+            </group>
+        </xpath>
+
+        <!-- Notebook page for Gardeners -->
+        <xpath expr="//notebook" position="inside">
+            <page string="Gardeners">
+                <field name="gardeners_ids"/>
+            </page>
+        </xpath>
+
+        <!-- Ribbon for 'Needs Watering' -->
+        <xpath expr="//header" position="inside">
+            <div t-if="record.needs_watering">
+                <widget name="web_ribbon" title="Needs Watering"/>
+            </div>
+        </xpath>
+    </field>
+</record>

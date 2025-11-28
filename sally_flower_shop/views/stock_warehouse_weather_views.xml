@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="stock_warehouse_weather_form_inherit" model="ir.ui.view">
+        <field name="name">stock.warehouse.form.weather</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="priority" eval="8"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button string="Get Weather Data" type="object" name="get_weather"/>
+                </header>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Weather Data">
+                        <field name="weather_ids" mode="list">
+                            <list>
+                                <field name="temperature"/>
+                                <field name="pressure"/>
+                                <field name="humidity"/>
+                                <field name="wind_speed"/>
+                                <field name="rain_volume"/>
+                                <field name="capture_time"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

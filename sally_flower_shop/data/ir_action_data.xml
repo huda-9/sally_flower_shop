@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_water_flower_server" model="ir.actions.server">
+        <field name="name">Water Flower</field>
+        <field name="model_id" ref="stock.model_stock_lot"/>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_water_flower()
+        </field>
+    </record>
+</odoo>

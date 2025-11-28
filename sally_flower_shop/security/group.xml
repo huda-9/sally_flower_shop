@@ -1,0 +1,12 @@
+<odoo>
+    <data>
+        <record id="flower_shop_access" model="ir.module.category">
+            <field name="name">Flower Shop</field>
+        </record>
+
+        <record id="gardener_user" model="res.groups">
+            <field name="name">Gardener</field>
+            <field name="category_id" ref="flower_shop_access"/>
+        </record>
+    </data>
+</odoo>
